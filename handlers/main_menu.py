@@ -23,7 +23,7 @@ async def start_msg(message: types.Message, state: FSMContext):
                                sizes=(2,)
                            ))
     
-    await message.answer("Жми на кнопку ниже и забирай победу! 👇",
+    msg = await message.answer("Жми на кнопку ниже и забирай победу! 👇",
                         reply_markup=make_inline_buttons(
                             buttons = {"🦹 Вскрыться за..." : "dummy_reveal",
                                         "🧑‍⚖️ Помощь Адвокату" : "advocate_help",
@@ -32,6 +32,9 @@ async def start_msg(message: types.Message, state: FSMContext):
                         ),
                         show_back=False,
                         record_history=False)
+    # Store the original message ID so inline option handlers can edit it
+    # instead of sending a new message.
+    await state.update_data(main_message_id=msg.message_id)
     
 #Обработка reply-кнопок  
     
